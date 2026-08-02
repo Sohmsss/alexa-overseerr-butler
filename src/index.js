@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express from "express";
-import { askOllama } from "./ollama.js";
+import { askOllama, askOllamaPlain } from "./ollama.js";
 
 const app = express();
 app.use(express.json());
@@ -25,6 +25,12 @@ app.post("/alexa", async (req, res) => {
   if (request.type === "IntentRequest" && request.intent.name === "FindMovieIntent") {
     const query = request.intent.slots?.query?.value;
     const reply = await askOllama(query);
+    return res.json(say(reply));
+  }
+
+  if (request.type === "IntentRequest" && request.intent.name === "AskQuestionIntent") {
+    const question = request.intent.slots?.question?.value;
+    const reply = await askOllamaPlain(question);
     return res.json(say(reply));
   }
 

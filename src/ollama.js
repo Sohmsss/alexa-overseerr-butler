@@ -4,6 +4,28 @@ const SYSTEM_PROMPT =
   "You are a voice assistant that finds and requests movies via Overseerr tools. " +
   "Keep replies short and speakable out loud - one or two sentences.";
 
+const QA_SYSTEM_PROMPT =
+  "You are a helpful voice assistant answering general questions out loud. " +
+  "Keep replies short and speakable - one or two sentences, no markdown or lists.";
+
+// Plain chat, no tool-calling - for general questions that have nothing to do with Overseerr.
+export async function askOllamaPlain(userText) {
+  const res = await fetch(`${process.env.OLLAMA_HOST}/api/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: process.env.OLLAMA_MODEL,
+      messages: [
+        { role: "system", content: QA_SYSTEM_PROMPT },
+        { role: "user", content: userText },
+      ],
+      stream: false,
+    }),
+  });
+  const data = await res.json();
+  return data.message.content;
+}
+
 // Simplest possible tool-calling loop: ask Ollama, run any tool calls it asks
 // for against the MCP server, feed results back, repeat until it just talks.
 export async function askOllama(userText) {

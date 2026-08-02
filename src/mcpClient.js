@@ -1,10 +1,5 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
-
-// If your MCP server actually speaks the newer "Streamable HTTP" transport
-// instead of plain SSE, swap the import above for:
-//   import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-// and swap `new SSEClientTransport(...)` below for `new StreamableHTTPClientTransport(...)`.
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
 let client;
 
@@ -12,7 +7,7 @@ export async function getMcpClient() {
   if (client) return client;
 
   client = new Client({ name: "alexa-overseerr-butler", version: "0.1.0" });
-  const transport = new SSEClientTransport(new URL(process.env.MCP_SERVER_URL));
+  const transport = new StreamableHTTPClientTransport(new URL(process.env.MCP_SERVER_URL));
   await client.connect(transport);
   return client;
 }

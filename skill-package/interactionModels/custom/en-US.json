@@ -16,6 +16,17 @@
             "get {query}",
             "search for {query}"
           ]
+        },
+        {
+          "name": "AskQuestionIntent",
+          "slots": [{ "name": "question", "type": "AMAZON.SearchQuery" }],
+          "samples": [
+            "ask {question}",
+            "a question {question}",
+            "tell me {question}",
+            "what is {question}",
+            "who is {question}"
+          ]
         }
       ]
     }
