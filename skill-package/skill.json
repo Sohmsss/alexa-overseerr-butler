@@ -1,0 +1,17 @@
+{
+  "manifest": {
+    "manifestVersion": "1.0",
+    "publishingInformation": {
+      "locales": {
+        "en-US": { "name": "Movie Butler" }
+      }
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "uri": "https://REPLACE-WITH-YOUR-TAILSCALE-FUNNEL-URL/alexa"
+        }
+      }
+    }
+  }
+}
